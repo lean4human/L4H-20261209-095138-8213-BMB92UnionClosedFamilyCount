@@ -24,6 +24,30 @@
           "value": "命题 5.4 可将这一计数估计转化为充分大的 \\(n\\) 所满足的上界 \\(F(n)<n^{C\\log_2\\log_2 n}\\)，其中 \\(F(n)\\) 是 \\(2^{[n]}\\) 的任意二染色都能保证存在的单色并封闭族的最大规模。"
         }
       },
+      "review": {
+        "boundary_cases": "The cutoff can be increased to at least two, which makes the threshold positive and admissible sizes at least one. Sizes exceeding 2^n give count zero.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asserts U(n,N) < 2^(N−1) at every size that meets the threshold after the cutoff.",
+          "correspondence": "Fin n is bijective to [n]. The finite powerset enumerates each family exactly once, and the filter enforces both the required cardinality and binary union closure. The Lean definition then expresses the positive question directly.",
+          "definitions": "Section 1 defines union-closure as closure under binary union. Proposition 5.4 defines U(n,N) as the number of size-N subfamilies of the labelled powerset with that property.",
+          "hypotheses": "The comparison is required for all n beyond a single natural cutoff and every natural N at least the real threshold computed from n and C.",
+          "reviewer": "site-review-hi4PS0knsE33Uw3qfVTljAWb8AP3OU5RFaYJPHRLgrY",
+          "scope": "The target covers all labelled families and the full eventual assertion in Question 9.2. Proposition 5.4 is a conditional link to F(n), whose asymptotic order is separately asked in Question 9.1.",
+          "source_statement": "Question 9.2 asks whether some real C gives U(n,N) < 2^(N−1) for all sufficiently large n and all integers N ≥ n^(C log₂ log₂ n)."
+        },
+        "dependencies": "The target uses Mathlib finite sets, powerset cardinality and real logarithms. The correspondence uses §1, Proposition 5.4 and Question 9.2 of the fixed paper.",
+        "domains": "The constant C is real. Ground-set sizes, the cutoff and family cardinalities are natural numbers. A family is a set of subsets of the labelled n-element ground set.",
+        "evidence": {
+          "audit_sha256": "9e21df6673cf249b4eeadb7df892900827cef9e65da269bdeedf41f933911854",
+          "owner_pull_request": 1,
+          "proposal_sha256": "938863b3a1d998c8b75f6b82c5faeeaa2147a27ae350384d0bb764f19fa70f0e"
+        },
+        "nonvacuity": "The threshold is finite for every n at least two. The upstream construction produces arbitrarily large ground sets and feasible sizes meeting the threshold for every proposed C.",
+        "preparer": "site-publication-7aa4361885874e1fa5a29cb442ecd4ce72112d58",
+        "reviewer": "site-review-hi4PS0knsE33Uw3qfVTljAWb8AP3OU5RFaYJPHRLgrY",
+        "source_sha256": "968b86fba298760fc4425e1d5c94eff1b57faa08f5e2728cb6a27feed404722f",
+        "target_digest": "5316e72be19c7a74acb7f0f07adc78f0ea2b5a37f0f7690fd2be9d833bffe1ed"
+      },
       "source": {
         "authors": [
           "Deep Bhattacharjee",
@@ -36,7 +60,7 @@
         "revision": "7aa4361885874e1fa5a29cb442ecd4ce72112d58",
         "sha256": "968b86fba298760fc4425e1d5c94eff1b57faa08f5e2728cb6a27feed404722f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5316e72be19c7a74acb7f0f07adc78f0ea2b5a37f0f7690fd2be9d833bffe1ed"
     }
   }
