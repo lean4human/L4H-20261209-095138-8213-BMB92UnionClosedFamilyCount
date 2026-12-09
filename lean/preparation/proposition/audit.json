@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The size-zero filter contains exactly the empty family, which is vacuously closed. The filter is empty for N greater than 2^n.",
+      "clause": "count-and-closure",
+      "conclusion": "The resulting natural number is exactly U(n,N), the count used by Question 9.2.",
+      "definitions": "Finset (Fin n) is a labelled subset and the outer Finset is a family of distinct subsets. The filter records exact cardinality and closure under union.",
+      "dependencies": "The source definition in Proposition 5.4 and the union-closure sentence in §1 supply the two clauses.",
+      "hypotheses": "No unstated quotient by permutations is introduced, so the Lean count is labelled as in the README.",
+      "nonvacuity": "For N equal to one, each singleton family is closed under union with itself. This yields exactly 2^n families of size one.",
+      "quantifiers": "The filtered family variable ranges over all subfamilies of the finite powerset, while the two member variables range over every pair in that family.",
+      "scope_and_credit": "The authors define the counted object. The fixed theorem later supplies a negative answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An eventual statement with any cutoff is equivalent to one with a cutoff at least two by taking the maximum with two. Both logarithms are defined there in ordinary real arithmetic.",
+      "clause": "eventual-quantifiers",
+      "conclusion": "The target has the same direction and nesting as the paper question.",
+      "definitions": "C is real, n₀ and N are natural, and n is cast to the reals for the logarithmic power.",
+      "dependencies": "The threshold form is taken from Question 9.2 and its displayed exponent.",
+      "hypotheses": "The inequality n≥n₀ and the threshold implication implement “all sufficiently large n” and every qualifying integer N.",
+      "nonvacuity": "For each eligible n the threshold is a finite real number, so a sufficiently large integer N satisfies the premise. The upper bound must then hold at that N.",
+      "quantifiers": "The existential C and n₀ precede universal n, N, and the implication from the threshold to the bound.",
+      "scope_and_credit": "The paper authors own the question and the formal statement records their full quantifier scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N equal to one the right hand side is one. For N greater than 2^n the count is zero and the right hand side is positive.",
+      "clause": "strict-conclusion",
+      "conclusion": "The strict inequality is preserved exactly, which is essential for the counting argument.",
+      "definitions": "The right side is Lean natural exponentiation with exponent N−1, matching 2^{N−1}.",
+      "dependencies": "Question 9.2 supplies the strict inequality and the theorem result negates it.",
+      "hypotheses": "The threshold forces N positive after increasing the cutoff, so truncated natural subtraction agrees with the paper exponent.",
+      "nonvacuity": "The upper bound can fail even at large qualifying sizes. TrureTuring constructs sizes with count at least 2^N for arbitrarily large n under each proposed threshold.",
+      "quantifiers": "The conclusion is required for each natural N under the threshold premise.",
+      "scope_and_credit": "The strict conclusion belongs to the authors' open question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ambient ground set can be empty at n equal to zero. The eventual claim can start at n at least two, as the frozen assumptions allow.",
+      "clause": "labelled-domain",
+      "conclusion": "The count is over distinct labelled families.",
+      "definitions": "Fin n identifies the n labelled ground elements and Finset (Fin n) identifies their subsets.",
+      "dependencies": "The README assumptions and Proposition 5.4 use the same labelled convention.",
+      "hypotheses": "The target does not quotient by graph or set isomorphism, agreeing with the source count.",
+      "nonvacuity": "For any n at least two, the singleton families consisting of different one-element subsets are each counted separately.",
+      "quantifiers": "All families are subfamilies of the full labelled powerset on Fin n.",
+      "scope_and_credit": "This convention is part of the source problem and is preserved by the formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Proposition 5.4 uses sizes of actual families. The nonpositive integers cannot reach the Question 9.2 threshold once n is at least two.",
+      "clause": "source-location",
+      "conclusion": "The source and target are reviewed as one fixed proposition with the stated declaration scope.",
+      "definitions": "The README identifies Proposition 5.4 as the definition of U(n,N) and Question 9.2 as the open statement.",
+      "dependencies": "The paper text, frozen README and frozen Target.lean are the three checked inputs.",
+      "hypotheses": "The frozen source revision and target digest bind this audit to the exact publication snapshot.",
+      "nonvacuity": "The authors pose the counting claim in §9 after proving the conditional implication in Proposition 5.4. The claim itself remains a question in v1.",
+      "quantifiers": "Question 9.2 asks for one constant for all sufficiently large n and all sizes meeting the bound. The Lean declaration preserves this full assertion.",
+      "scope_and_credit": "The source authors receive question credit and TrureTuring receives separate formal disproof credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to two the outer logarithm is zero and the threshold equals one. The real power is positive for all n at least two and every real C.",
+      "clause": "threshold",
+      "conclusion": "The threshold supplies the antecedent of the implication whose consequent is the strict bound on U(n,N).",
+      "definitions": "Both nested Real.logb calls have base two. The expression raises the real cast of n to the real exponent C times the iterated logarithm.",
+      "dependencies": "Question 9.2 gives the exponent and the weak threshold inequality. Mathlib supplies the real logarithms and real exponentiation in Target.lean.",
+      "hypotheses": "Casting N to a real lets Lean compare the integer size with the real threshold. The weak inequality includes equality, as does Question 9.2.",
+      "nonvacuity": "For every n at least two a natural number at least the ceiling of the threshold satisfies the antecedent. The fixed refutation also exhibits such sizes within the feasible range.",
+      "quantifiers": "The chosen real C determines the threshold for every n beyond the cutoff, before the universal quantifier over family sizes is tested.",
+      "scope_and_credit": "The exponent and placement of the threshold come from the authors’ Question 9.2. The later construction meets that same threshold for any proposed C.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "938863b3a1d998c8b75f6b82c5faeeaa2147a27ae350384d0bb764f19fa70f0e",
+  "repository": "lean4human/L4H-20261209-095138-8213-BMB92UnionClosedFamilyCount",
+  "reviewer_operation": "site-review-hi4PS0knsE33Uw3qfVTljAWb8AP3OU5RFaYJPHRLgrY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 on p. 1 defines union-closure on the labelled powerset. Proposition 5.4 on p. 17 defines U(n,N) by exact size and proves a conditional implication for F(n). Question 9.2 on p. 24 asks for the positive eventual counting bound. The frozen README and Target.lean represent the whole question, including the order of the four quantifiers, the two base-two logarithms, inclusion of equality at the threshold, and strict comparison with 2^(N−1). The cutoff may be raised to two so admissible sizes are positive. The pinned TrureTuring theorem provides the negative answer to the counting question.",
+  "source_digest": "968b86fba298760fc4425e1d5c94eff1b57faa08f5e2728cb6a27feed404722f",
+  "target_id": "proposition"
+}

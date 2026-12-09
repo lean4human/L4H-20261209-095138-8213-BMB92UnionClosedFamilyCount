@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(U(n,N)\\) be the number of families \\(\\mathcal F\\subseteq 2^{[n]}\\) with exactly \\(N\\) members such that \\(A\\cup B\\in\\mathcal F\\) for every \\(A,B\\in\\mathcal F\\).",
+      "id": "count-and-closure",
+      "lean_fragment": "F.card = N ∧ ∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a real constant \\(C\\) such that for all sufficiently large \\(n\\), every integer \\(N\\) with \\(N\\ge n^{C\\log_2\\log_2 n}\\) satisfies",
+      "id": "eventual-quantifiers",
+      "lean_fragment": "∃ C : ℝ, ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ N : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every integer \\(N\\) with \\(N\\ge n^{C\\log_2\\log_2 n}\\) satisfies\n\\[U(n,N)<2^{N-1}\\,?\\]",
+      "id": "strict-conclusion",
+      "lean_fragment": "UnionClosedCounting.U n N < 2 ^ (N - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ground-set size \\(n\\) is a natural number. The ground set is labelled \\([n]=\\{1,\\ldots,n\\}\\). Families are counted as distinct subsets of \\(2^{[n]}\\), so permuting ground-set elements can give a different family.",
+      "id": "labelled-domain",
+      "lean_fragment": "(Finset.univ : Finset (Finset (Fin n))).powerset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Deep Bhattacharjee, Priyabrata Mandal, and Ushashi Bhattacharya, Resolving Erdős–Ulam Monochromatic Union-Closed Family Conjectures, arXiv:2610.02833v1 (2 October 2026). §9, p. 24, Question 9.2. Proposition 5.4 defines the count in §5, p. 17.",
+      "id": "source-location",
+      "lean_fragment": "/-- The eventual counting bound asked for in Question 9.2 of arXiv:2610.02833v1. -/\ndef wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both logarithms have base \\(2\\). The integer cutoff may depend on \\(C\\) and may be taken at least \\(2\\). From that cutoff onward the threshold is positive, so every admissible \\(N\\) is a positive integer.",
+      "id": "threshold",
+      "lean_fragment": "(n : ℝ) ^ (C * Real.logb 2 (Real.logb 2 n)) ≤ (N : ℝ) →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7aa4361885874e1fa5a29cb442ecd4ce72112d58",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the exact labelled count as a filtered finite powerset and captures the eventual strict bound with the two logarithms and one uniform real constant.",
+      "credit": "Deep Bhattacharjee, Priyabrata Mandal, and Ushashi Bhattacharya pose Question 9.2 in arXiv:2610.02833v1, §9, p. 24. The later disproof is the fixed TrureTuring declaration UnionClosedCountRefutation.result.",
+      "motivation": "Proposition 5.4 makes a counting estimate a sufficient condition for an upper bound on the largest monochromatic union-closed family guaranteed in every two-colouring.",
+      "statement": "Let \\(U(n,N)\\) be the number of families \\(\\mathcal F\\subseteq 2^{[n]}\\) with exactly \\(N\\) members such that \\(A\\cup B\\in\\mathcal F\\) for every \\(A,B\\in\\mathcal F\\). Does there exist a real constant \\(C\\) such that for all sufficiently large \\(n\\), every integer \\(N\\) with \\(N\\ge n^{C\\log_2\\log_2 n}\\) satisfies\n\\[U(n,N)<2^{N-1}\\,?\\]",
+      "title": "Bhattacharjee–Mandal–Bhattacharya Question 9.2 on counting union-closed families"
+    },
+    "zh": {
+      "contribution": "目标在有标号底集的幂集中按族的基数与并封闭性筛选计数，并保留一个统一实常数、两次以 2 为底的对数以及严格计数上界。",
+      "credit": "Deep Bhattacharjee、Priyabrata Mandal 和 Ushashi Bhattacharya 在 arXiv:2610.02833v1 第 9 节第 24 页提出问题 9.2。随后 TrureTuring 的固定声明 UnionClosedCountRefutation.result 给出否证。",
+      "motivation": "命题 5.4 用并封闭族的计数上界，给出任意二染色所能保证的单色并封闭族最大规模的一个充分上界条件。",
+      "statement": "设 \\(U(n,N)\\) 是恰有 \\(N\\) 个成员的并封闭族 \\(\\mathcal F\\subseteq 2^{[n]}\\) 的数目，其中并封闭是指任取 \\(A,B\\in\\mathcal F\\) 都有 \\(A\\cup B\\in\\mathcal F\\)。是否存在实常数 \\(C\\)，使得对所有充分大的 \\(n\\)，每个满足 \\(N\\ge n^{C\\log_2\\log_2 n}\\) 的整数 \\(N\\) 都有\n\\[U(n,N)<2^{N-1}\\,?\\]",
+      "title": "Bhattacharjee–Mandal–Bhattacharya 问题 9.2：并封闭族的计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-095138-8213-BMB92UnionClosedFamilyCount",
+  "review_scope": {
+    "boundary_cases": "The cutoff can be increased to at least two, which makes the threshold positive and admissible sizes at least one. Sizes exceeding 2^n give count zero.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asserts U(n,N) < 2^(N−1) at every size that meets the threshold after the cutoff.",
+      "correspondence": "Fin n is bijective to [n]. The finite powerset enumerates each family exactly once, and the filter enforces both the required cardinality and binary union closure. The Lean definition then expresses the positive question directly.",
+      "definitions": "Section 1 defines union-closure as closure under binary union. Proposition 5.4 defines U(n,N) as the number of size-N subfamilies of the labelled powerset with that property.",
+      "hypotheses": "The comparison is required for all n beyond a single natural cutoff and every natural N at least the real threshold computed from n and C.",
+      "reviewer": "site-review-hi4PS0knsE33Uw3qfVTljAWb8AP3OU5RFaYJPHRLgrY",
+      "scope": "The target covers all labelled families and the full eventual assertion in Question 9.2. Proposition 5.4 is a conditional link to F(n), whose asymptotic order is separately asked in Question 9.1.",
+      "source_statement": "Question 9.2 asks whether some real C gives U(n,N) < 2^(N−1) for all sufficiently large n and all integers N ≥ n^(C log₂ log₂ n)."
+    },
+    "dependencies": "The target uses Mathlib finite sets, powerset cardinality and real logarithms. The correspondence uses §1, Proposition 5.4 and Question 9.2 of the fixed paper.",
+    "domains": "The constant C is real. Ground-set sizes, the cutoff and family cardinalities are natural numbers. A family is a set of subsets of the labelled n-element ground set.",
+    "nonvacuity": "The threshold is finite for every n at least two. The upstream construction produces arbitrarily large ground sets and feasible sizes meeting the threshold for every proposed C.",
+    "preparer": "site-publication-7aa4361885874e1fa5a29cb442ecd4ce72112d58",
+    "reviewer": "site-review-hi4PS0knsE33Uw3qfVTljAWb8AP3OU5RFaYJPHRLgrY",
+    "source_sha256": "968b86fba298760fc4425e1d5c94eff1b57faa08f5e2728cb6a27feed404722f",
+    "target_digest": "5316e72be19c7a74acb7f0f07adc78f0ea2b5a37f0f7690fd2be9d833bffe1ed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Deep Bhattacharjee",
+      "Priyabrata Mandal",
+      "Ushashi Bhattacharya"
+    ],
+    "locator": "arXiv:2610.02833v1, §9, p. 24, Question 9.2. The definition of U(n,N) is in §5, p. 17, Proposition 5.4, with union-closure defined in §1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Deep Bhattacharjee, Priyabrata Mandal, and Ushashi Bhattacharya posed Question 9.2. The cited TrureTuring theorem gives a negative answer by constructing, for each proposed constant and arbitrarily large ground-set sizes, a family size N meeting the threshold with at least 2^N labelled union-closed families.",
+    "revision": "7aa4361885874e1fa5a29cb442ecd4ce72112d58",
+    "sha256": "968b86fba298760fc4425e1d5c94eff1b57faa08f5e2728cb6a27feed404722f"
+  },
+  "source_digest": "968b86fba298760fc4425e1d5c94eff1b57faa08f5e2728cb6a27feed404722f",
+  "sources": {
+    "README.md": {
+      "sha256": "968b86fba298760fc4425e1d5c94eff1b57faa08f5e2728cb6a27feed404722f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The number of union-closed families of size `N` on a labelled `n`-element ground set. -/\nnoncomputable def UnionClosedCounting.U (n N : ℕ) : ℕ := by\n  classical\n  exact ((Finset.univ : Finset (Finset (Fin n))).powerset.filter fun F =>\n    F.card = N ∧ ∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F).card\n\n/-- The eventual counting bound asked for in Question 9.2 of arXiv:2610.02833v1. -/\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ N : ℕ,\n    (n : ℝ) ^ (C * Real.logb 2 (Real.logb 2 n)) ≤ (N : ℝ) →\n      UnionClosedCounting.U n N < 2 ^ (N - 1)\n",
+    "state": "preparing",
+    "target_digest": "5316e72be19c7a74acb7f0f07adc78f0ea2b5a37f0f7690fd2be9d833bffe1ed"
+  },
+  "target_id": "proposition"
+}
