@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-095138-8213-BMB92UnionClosedFamilyCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(U(n,N)\\) be the number of families \\(\\mathcal F\\subseteq 2^{[n]}\\) with exactly \\(N\\) members such that \\(A\\cup B\\in\\mathcal F\\) for every \\(A,B\\in\\mathcal F\\). Does there exist a real constant \\(C\\) such that for all sufficiently large \\(n\\), every integer \\(N\\) with \\(N\\ge n^{C\\log_2\\log_2 n}\\) satisfies\n\\[U(n,N)<2^{N-1}\\,?\\]",
+          "title": "Bhattacharjee–Mandal–Bhattacharya Question 9.2 on counting union-closed families",
+          "value": "Proposition 5.4 would turn this counting estimate into an eventual upper bound \\(F(n)<n^{C\\log_2\\log_2 n}\\), where \\(F(n)\\) is the largest size of a monochromatic union-closed family guaranteed in every two-colouring of \\(2^{[n]}\\)."
+        },
+        "zh": {
+          "statement": "设 \\(U(n,N)\\) 是恰有 \\(N\\) 个成员的并封闭族 \\(\\mathcal F\\subseteq 2^{[n]}\\) 的数目，其中并封闭是指任取 \\(A,B\\in\\mathcal F\\) 都有 \\(A\\cup B\\in\\mathcal F\\)。是否存在实常数 \\(C\\)，使得对所有充分大的 \\(n\\)，每个满足 \\(N\\ge n^{C\\log_2\\log_2 n}\\) 的整数 \\(N\\) 都有\n\\[U(n,N)<2^{N-1}\\,?\\]",
+          "title": "Bhattacharjee–Mandal–Bhattacharya 问题 9.2：并封闭族的计数",
+          "value": "命题 5.4 可将这一计数估计转化为充分大的 \\(n\\) 所满足的上界 \\(F(n)<n^{C\\log_2\\log_2 n}\\)，其中 \\(F(n)\\) 是 \\(2^{[n]}\\) 的任意二染色都能保证存在的单色并封闭族的最大规模。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Deep Bhattacharjee",
+          "Priyabrata Mandal",
+          "Ushashi Bhattacharya"
+        ],
+        "locator": "arXiv:2610.02833v1, §9, p. 24, Question 9.2. The definition of U(n,N) is in §5, p. 17, Proposition 5.4, with union-closure defined in §1, p. 1.",
+        "path": "README.md",
+        "prior_credit": "Deep Bhattacharjee, Priyabrata Mandal, and Ushashi Bhattacharya posed Question 9.2. The cited TrureTuring theorem gives a negative answer by constructing, for each proposed constant and arbitrarily large ground-set sizes, a family size N meeting the threshold with at least 2^N labelled union-closed families.",
+        "revision": "7aa4361885874e1fa5a29cb442ecd4ce72112d58",
+        "sha256": "968b86fba298760fc4425e1d5c94eff1b57faa08f5e2728cb6a27feed404722f"
+      },
+      "state": "preparing",
+      "target_digest": "5316e72be19c7a74acb7f0f07adc78f0ea2b5a37f0f7690fd2be9d833bffe1ed"
+    }
+  }
 }
